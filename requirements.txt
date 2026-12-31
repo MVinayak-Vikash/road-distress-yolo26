@@ -1,0 +1,8 @@
+﻿opencv-python
+scikit-image
+ultralytics
+numpy
+matplotlib
+scikit-learn
+streamlit
+scipy
