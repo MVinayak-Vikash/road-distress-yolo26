@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road Health Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Road Health Monitor</h1>
+    <p>Upload a road photo to find potholes.</p>
+
+    <form id="form">
+      <label>Road photo <input type="file" id="file" accept="image/jpeg,image/png" required></label>
+      <label>Confidence: <b id="confValue">0.25</b>
+        <input type="range" id="confidence" min="0.10" max="0.90" step="0.05" value="0.25"></label>
+      <label><input type="checkbox" id="normalize" checked> Remove shadows first</label>
+      <button id="button">Analyse</button>
+    </form>
+
+    <p id="status" role="status"></p>
+
+    <section id="results" hidden>
+      <div class="cards">
+        <div>Potholes<b id="potholes"></b></div>
+        <div>Damaged area<b id="damage"></b></div>
+        <div>Condition<b id="severity"></b></div>
+      </div>
+      <figure><img id="resultImage" alt="Detected potholes"><figcaption>Detections</figcaption></figure>
+      <figure><img id="normalizedImage" alt="Shadow-corrected road"><figcaption>After preprocessing</figcaption></figure>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
